@@ -8,12 +8,22 @@ Le mod s'installe **sur le serveur et chez tous les joueurs**.
 | Élément | Description |
 |---|---|
 | **Livre de Collection Citizen** | Clic droit pour l'ouvrir. Page de présentation (progression, raretés, valeur), grilles de cartes (une ligne par personnage : Classique, Rare, Épique), cartes non obtenues en silhouette verrouillée avec « ??? » et leur rareté, fiche détaillée (illustration, nom, rareté, description, histoire, exemplaires possédés et leurs numéros). Mise à jour automatique à chaque gain, vente ou échange. |
-| **Booster Citizen** | Clic droit : le booster disparaît, le paquet se déchire, 5 cartes sortent et se retournent une à une. Classique : animation simple ; Rare : lueur bleue ; Épique : lueur violette, éclair, particules et sons magiques. Bouton « Récupérer mes cartes ». |
+| **Booster Citizen** | Fabriqué par la librairie, donné par un admin ou vendu à la librairie. Clic droit : le booster disparaît, le paquet se déchire, 5 cartes sortent et se retournent une à une. Classique : animation simple ; Rare : lueur bleue ; Épique : lueur violette, éclair, particules et sons magiques. Bouton « Récupérer mes cartes ». |
 | **Deck** (touche **K** ou `/cartes`) | Toutes les cartes, filtres Classique / Rare / Épique / Doublons / Uniques, total, valeur, cartes engagées dans une opération, vente d'exemplaires à l'unité. |
 | **Échanges** | Carte contre carte, plusieurs contre plusieurs, cartes contre Seigniorages, ou cartes + Seigniorages. Proposition → notification → accepter / refuser. Chaque joueur confirme. |
 | **Librairie** | Marché officiel : stock partagé entre tous les joueurs, rachat et revente, boosters (si un prix est fixé), historique. Ne vend jamais une carte absente du stock, sauf si le stock illimité est activé. |
 | **Présentoir de la Librairie** | Bloc à placer dans la librairie du serveur : clic droit pour ouvrir la librairie (obligatoire si « librairie accessible partout » est désactivé). |
 | **Administration** | Interface `/cartes admin` : cartes (création, textes, illustrations, raretés, poids, prix), probabilités, prix, stock, statistiques d'ouverture, transactions, dons et retraits. |
+
+## Fabrication (réservée à la librairie)
+
+| Objet | Recette (sans forme) |
+|---|---|
+| Booster Citizen | 3 diamants + 3 poudres de blaze + 1 cuir |
+| Livre de Collection Citizen | 5 cuirs + 2 ficelles |
+
+Avec **Citizen Métiers** (1.13.0 ou plus), seuls les membres d'une entreprise Librairie peuvent récupérer le résultat de ces recettes
+(règle « Cartes à collectionner » : `citizencarte:*`). Le livre reste aussi donné à la première connexion et récupérable par `/cartes livre`.
 
 ## Cartes de base
 
