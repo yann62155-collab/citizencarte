@@ -1,0 +1,11 @@
+{
+  "item.citizencarte.livre_collection": "Livre de Collection Citizen",
+  "item.citizencarte.booster_citizen": "Booster Citizen",
+  "block.citizencarte.presentoir": "Présentoir de la Librairie de Cartes",
+  "itemGroup.citizencarte": "Cartes Citizen",
+  "tooltip.citizencarte.livre": "Clic droit : ouvrir votre collection de cartes",
+  "tooltip.citizencarte.booster": "Booster – 5 cartes",
+  "tooltip.citizencarte.booster2": "Clic droit pour ouvrir le paquet",
+  "key.categories.citizencarte": "Cartes Citizen",
+  "key.citizencarte.deck": "Ouvrir mon deck de cartes"
+}

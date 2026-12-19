@@ -1,0 +1,36 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "citizencarte"
+version = "1.0.0"
+displayName = "Citizen Carte"
+authors = "Ishawakiii"
+logoFile = "citizencarte_logo.png"
+description = '''
+Cartes à collectionner du serveur RP Citizen : Livre de Collection, boosters animés,
+deck personnel, échanges entre joueurs et librairie officielle des cartes.
+'''
+
+[[dependencies.citizencarte]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.215]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.citizencarte]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+# Seigniorages sur les comptes personnels (sinon : bourse interne)
+[[dependencies.citizencarte]]
+modId = "citizeneconomy"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"

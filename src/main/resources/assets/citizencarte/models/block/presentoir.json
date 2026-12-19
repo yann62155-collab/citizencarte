@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "citizencarte:block/presentoir_dessus",
+    "bottom": "citizencarte:block/presentoir_dessous",
+    "side": "citizencarte:block/presentoir_cote"
+  }
+}

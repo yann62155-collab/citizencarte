@@ -1,0 +1,114 @@
+# Citizen Carte
+
+Système de cartes à collectionner du serveur RP **Citizen** — Minecraft Java 1.21.1, NeoForge 21.1.215, Java 21.
+Le mod s'installe **sur le serveur et chez tous les joueurs**.
+
+## Contenu
+
+| Élément | Description |
+|---|---|
+| **Livre de Collection Citizen** | Clic droit pour l'ouvrir. Page de présentation (progression, raretés, valeur), grilles de cartes (une ligne par personnage : Classique, Rare, Épique), cartes non obtenues en silhouette verrouillée avec « ??? » et leur rareté, fiche détaillée (illustration, nom, rareté, description, histoire, exemplaires possédés et leurs numéros). Mise à jour automatique à chaque gain, vente ou échange. |
+| **Booster Citizen** | Clic droit : le booster disparaît, le paquet se déchire, 5 cartes sortent et se retournent une à une. Classique : animation simple ; Rare : lueur bleue ; Épique : lueur violette, éclair, particules et sons magiques. Bouton « Récupérer mes cartes ». |
+| **Deck** (touche **K** ou `/cartes`) | Toutes les cartes, filtres Classique / Rare / Épique / Doublons / Uniques, total, valeur, cartes engagées dans une opération, vente d'exemplaires à l'unité. |
+| **Échanges** | Carte contre carte, plusieurs contre plusieurs, cartes contre Seigniorages, ou cartes + Seigniorages. Proposition → notification → accepter / refuser. Chaque joueur confirme. |
+| **Librairie** | Marché officiel : stock partagé entre tous les joueurs, rachat et revente, boosters (si un prix est fixé), historique. Ne vend jamais une carte absente du stock, sauf si le stock illimité est activé. |
+| **Présentoir de la Librairie** | Bloc à placer dans la librairie du serveur : clic droit pour ouvrir la librairie (obligatoire si « librairie accessible partout » est désactivé). |
+| **Administration** | Interface `/cartes admin` : cartes (création, textes, illustrations, raretés, poids, prix), probabilités, prix, stock, statistiques d'ouverture, transactions, dons et retraits. |
+
+## Cartes de base
+
+12 cartes : 4 personnages × 3 raretés — Gaillius Yamato (Roi de Citizen), Rhéos Yamato (Ancien Roi · Dragonnier),
+Guts Freaks (Chef des Chasseurs de Dragon), Alistair Veyr (Solitaire des Chasseurs de Dragon).
+Les Chasseurs de Dragon sont présentés comme des chasseurs dangereux, motivés par la gloire, les trophées et les richesses.
+
+## Probabilités
+
+| Rareté | Taux |
+|---|---:|
+| Épique | 5 % |
+| Rare | 15 % |
+| Classique | 70 % |
+| Taux restant | 10 % — attribué par l'administrateur (par défaut : Classique) |
+
+Les tirages sont faits **uniquement par le serveur** (générateur sécurisé). Le taux restant peut être attribué à une rareté
+ou à « aucune » (les taux sont alors normalisés). Chaque carte a aussi un poids de tirage à l'intérieur de sa rareté.
+
+## Commandes
+
+Joueurs :
+
+- `/cartes` ou `/cartes deck` — ouvrir le deck
+- `/cartes collection` — ouvrir le livre
+- `/cartes librairie` — ouvrir la librairie (si l'accès libre est activé)
+- `/cartes echanges` — ouvrir les échanges
+- `/cartes livre` — récupérer un livre de collection perdu
+
+Administrateurs (opérateurs, ou pseudos listés dans `administrateurs` de `reglages.json`) :
+
+- `/cartes admin` — interface d'administration
+- `/cartes admin donner <joueur> <carte> [quantité]`
+- `/cartes admin retirer <joueur> <carte> [quantité]`
+- `/cartes admin booster <joueur> [quantité]`
+- `/cartes admin livre <joueur>`
+- `/cartes admin stock <carte> <+/- quantité>`
+- `/cartes admin illimite <true|false>`
+- `/cartes admin taux <épique> <rare> <classique> <reste> <classique|rare|epique|aucune>`
+- `/cartes admin prix rarete <rareté> <rachat> <revente>`
+- `/cartes admin prix carte <carte> <rachat> <revente>` (-1 = prix de la rareté)
+- `/cartes admin prix booster <prix>` (0 = boosters non vendus)
+- `/cartes admin bourse <joueur> <+/- montant>` (bourse interne uniquement)
+- `/cartes admin illustration <fichier.png> <lien>` — télécharge et redimensionne une illustration
+- `/cartes admin recharger` — relit `cartes.json`, `reglages.json` et les illustrations
+- `/cartes admin stats`, `/cartes admin voir <joueur>`, `/cartes admin transactions [joueur]`
+
+## Monnaie (Seigniorages)
+
+`modeMonnaie` dans `reglages.json` :
+
+- `AUTO` (défaut) : comptes personnels de **Citizen Economy** s'il est installé, sinon bourse interne ;
+- `CITIZEN_ECONOMY` : toujours Citizen Economy ;
+- `INTERNE` : bourse interne au mod (alimentée par `/cartes admin bourse`).
+
+Avec Citizen Economy, chaque mouvement est une transaction identifiée : rejouer la même opération ne paie jamais deux fois.
+
+## Fichiers
+
+- `config/citizencarte/cartes.json` — définitions des cartes
+- `config/citizencarte/reglages.json` — probabilités, prix, librairie, monnaie, échanges, administrateurs
+- `config/citizencarte/illustrations/` — illustrations PNG (format carte 3:4, idéalement 384×512)
+- `<monde>/citizencarte/joueurs/<uuid>.json` — collection de chaque joueur (par UUID)
+- `<monde>/citizencarte/global.json` — stock de la librairie, statistiques, opérations en cours
+- `<monde>/citizencarte/transactions.jsonl` — journal de toutes les transactions
+
+Les données sont dans le dossier du monde : elles survivent aux déconnexions, redémarrages et mises à jour du mod.
+Chaque écriture est atomique, avec une copie de secours `.bak`.
+
+### Ajouter une carte
+
+1. Déposer l'illustration PNG dans `config/citizencarte/illustrations/` (ou `/cartes admin illustration`).
+2. `/cartes admin` → onglet Cartes → « Nouvelle » → remplir identifiant, personnage, nom, rareté, textes, illustration → Enregistrer.
+
+Les joueurs reçoivent automatiquement l'illustration (une seule fois, gardée en cache). Aucune mise à jour du mod n'est nécessaire,
+le système accepte des centaines de cartes.
+
+## Sécurité
+
+- Toutes les opérations sont validées par le serveur ; le client n'envoie que des demandes.
+- Chaque exemplaire a un numéro de série unique ; un exemplaire engagé (échange, vente, achat) est réservé et ne peut servir ailleurs.
+- Un booster ne peut pas être ouvert tant que le précédent n'a pas été récupéré ; ses cartes sont sauvegardées dès le tirage
+  (une déconnexion pendant l'animation ne fait rien perdre).
+- Les opérations d'argent sont journalisées avant exécution et reprises automatiquement après un arrêt brutal ;
+  en cas d'échec d'un paiement au milieu d'un échange, les paiements déjà faits sont remboursés.
+- Le prix affiché est revérifié au moment de l'achat ou de la vente.
+- Au chargement, un exemplaire présent à deux endroits est corrigé (le dernier déplacement l'emporte).
+- Limitation du nombre d'actions par seconde et par joueur.
+
+## Compilation
+
+```
+./gradlew build
+```
+
+Le JAR est produit dans `build/libs/`. GitHub Actions compile et publie une Release à chaque envoi sur `main`.
+
+Tests du cœur logique (sans Minecraft) : `sh tests/lancer.sh /chemin/vers/gson.jar`.

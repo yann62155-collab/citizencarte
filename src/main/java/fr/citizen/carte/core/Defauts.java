@@ -1,0 +1,133 @@
+package fr.citizen.carte.core;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Les 12 cartes de base (4 personnages × 3 raretés), créées dans cartes.json au premier démarrage. */
+public final class Defauts {
+    private Defauts() { }
+
+    public static List<CarteDef> cartes() {
+        List<CarteDef> l = new ArrayList<>();
+
+        // ------------------------------------------------------------ Gaillius Yamato — Roi de Citizen
+        String loreGaillius = """
+                Fils de Rhéos Yamato, Gaillius a reçu la couronne de Citizen et, avec elle, le poids d'un royaume \
+                encore marqué par les anciennes guerres. Depuis le château de la capitale, il gouverne avec \
+                fermeté : il tient l'équilibre fragile entre la Couronne, les Dragonniers et les forces qui \
+                rôdent au-delà des montagnes.
+
+                Il ne prête aucune confiance aux Chasseurs de Dragon, dont l'appétit pour les trophées et les \
+                richesses menace l'alliance scellée par son père. Sous son règne, la loi du royaume s'applique à \
+                tous, des marchés de la capitale jusqu'aux terres les plus reculées.""";
+        l.add(carte("gaillius_yamato_classique", "gaillius_yamato", "Gaillius Yamato", "Roi de Citizen", "Couronne de Citizen",
+                Rarete.CLASSIQUE, 10,
+                "Souverain de Citizen, Gaillius Yamato veille sur son peuple avec sagesse et détermination.",
+                loreGaillius));
+        l.add(carte("gaillius_yamato_rare", "gaillius_yamato", "Gaillius Yamato", "Roi de Citizen", "Couronne de Citizen",
+                Rarete.RARE, 10,
+                "Souverain de Citizen, Gaillius Yamato règne avec sagesse et détermination. Gardien de l'équilibre, "
+                        + "il protège son peuple face aux ombres qui menacent le royaume.",
+                loreGaillius));
+        l.add(carte("gaillius_yamato_epique", "gaillius_yamato", "Gaillius Yamato", "Roi de Citizen", "Couronne de Citizen",
+                Rarete.EPIQUE, 10,
+                "Souverain de Citizen, Gaillius Yamato règne avec sagesse et détermination. Gardien de l'équilibre, "
+                        + "il protège son peuple face aux ombres qui menacent le royaume.",
+                loreGaillius));
+
+        // ------------------------------------------------------------ Rhéos Yamato — Ancien Roi · Dragonnier
+        String loreRheos = """
+                Avant Gaillius, Rhéos Yamato porta la couronne de Citizen. Dragonnier lui-même, il fut le premier \
+                roi à chevaucher aux côtés des dragons plutôt qu'à les combattre, et c'est sous son règne que fut \
+                scellée l'alliance entre la Couronne et les Dragonniers.
+
+                Son héritage façonne encore le royaume : les cieux de Citizen restent ouverts aux dragons tant que \
+                cette alliance tient. Les Chasseurs de Dragon, eux, n'y ont jamais vu qu'un obstacle entre leurs \
+                lames et les trésors qu'ils convoitent.""";
+        l.add(carte("rheos_yamato_classique", "rheos_yamato", "Rhéos Yamato", "Ancien Roi · Dragonnier", "Dragonniers",
+                Rarete.CLASSIQUE, 20,
+                "Ancien Roi de Citizen et père du Roi, Rhéos Yamato fut un Dragonnier respecté, qui unit le royaume et "
+                        + "les dragons, laissant un héritage de puissance et d'équilibre.",
+                loreRheos));
+        l.add(carte("rheos_yamato_rare", "rheos_yamato", "Rhéos Yamato", "Ancien Roi · Dragonnier", "Dragonniers",
+                Rarete.RARE, 20,
+                "Ancien Roi de Citizen et père du Roi, Rhéos Yamato fut un Dragonnier d'exception. Son règne scella une "
+                        + "alliance durable avec les dragons et posa les fondations de la puissance du royaume.",
+                loreRheos));
+        l.add(carte("rheos_yamato_epique", "rheos_yamato", "Rhéos Yamato", "Ancien Roi · Dragonnier", "Dragonniers",
+                Rarete.EPIQUE, 20,
+                "Ancien Roi de Citizen et père du Roi, Rhéos Yamato fut un Dragonnier légendaire. Sous son règne, le "
+                        + "royaume vécut une ère de puissance et d'alliance avec les dragons, façonnant l'héritage qui unit "
+                        + "encore aujourd'hui la couronne et les cieux.",
+                loreRheos));
+
+        // ------------------------------------------------------------ Guts Freaks — Chef des Chasseurs de Dragon
+        String loreGuts = """
+                Guts Freaks a pris la tête des Chasseurs de Dragon par la force, et c'est par la force qu'il la \
+                garde. Impitoyable et ambitieux, il ne sert ni la Couronne ni le peuple de Citizen : il ne sert que \
+                lui-même et la réputation de sa bande.
+
+                Pour Guts, un dragon n'est qu'une proie. Ses écailles se vendent, ses os deviennent des trophées, \
+                sa mort fait grandir sa légende. Il méprise l'alliance des Dragonniers et considère chaque dragon \
+                abattu comme une richesse de plus. Ceux qui le suivent le font par peur, par cupidité, ou par \
+                goût du sang — jamais pour protéger le royaume.""";
+        l.add(carte("guts_freaks_classique", "guts_freaks", "Guts Freaks", "Chef des Chasseurs de Dragon", "Chasseurs de Dragon",
+                Rarete.CLASSIQUE, 30,
+                "Chef impitoyable et ambitieux, Guts Freaks dirige les Chasseurs de Dragon. Pour lui, les dragons ne "
+                        + "sont que des proies, des trophées et une source de richesse.",
+                loreGuts));
+        l.add(carte("guts_freaks_rare", "guts_freaks", "Guts Freaks", "Chef des Chasseurs de Dragon", "Chasseurs de Dragon",
+                Rarete.RARE, 30,
+                "Chef ambitieux et sans scrupule, Guts Freaks mène les Chasseurs de Dragon d'une main de fer, traquant "
+                        + "les plus puissantes créatures pour leurs trésors, leurs ressources et la gloire qu'ils apportent.",
+                loreGuts));
+        l.add(carte("guts_freaks_epique", "guts_freaks", "Guts Freaks", "Chef des Chasseurs de Dragon", "Chasseurs de Dragon",
+                Rarete.EPIQUE, 30,
+                "Leader impitoyable des Chasseurs de Dragon, Guts Freaks ne traque pas les dragons par devoir, mais "
+                        + "pour la gloire, la puissance et les richesses qu'ils offrent.",
+                loreGuts));
+
+        // ------------------------------------------------------------ Alistair Veyr — Solitaire des Chasseurs de Dragon
+        String loreAlistair = """
+                Alistair Veyr porte les couleurs des Chasseurs de Dragon, mais il ne répond à personne, pas même à \
+                Guts Freaks. Il chasse seul, disparaît des semaines entières et revient chargé de trophées que les \
+                autres n'osent pas réclamer.
+
+                Il n'a aucune loyauté envers la Couronne et ne prétend pas défendre Citizen. Seules comptent sa \
+                propre ambition, la gloire de ses chasses et les richesses que lui rapportent les dépouilles des \
+                dragons. Même parmi les Chasseurs, on se méfie de lui.""";
+        l.add(carte("alistair_veyr_classique", "alistair_veyr", "Alistair Veyr", "Solitaire des Chasseurs de Dragon", "Chasseurs de Dragon",
+                Rarete.CLASSIQUE, 40,
+                "Chasseur expérimenté et indépendant, Alistair Veyr parcourt les terres à la recherche de dragons, de "
+                        + "trophées et de richesses.",
+                loreAlistair));
+        l.add(carte("alistair_veyr_rare", "alistair_veyr", "Alistair Veyr", "Solitaire des Chasseurs de Dragon", "Chasseurs de Dragon",
+                Rarete.RARE, 40,
+                "Chasseur indépendant au sein des Chasseurs de Dragon, Alistair Veyr suit sa propre voie, traquant les "
+                        + "dragons pour la gloire, les richesses et son ambition personnelle.",
+                loreAlistair));
+        l.add(carte("alistair_veyr_epique", "alistair_veyr", "Alistair Veyr", "Solitaire des Chasseurs de Dragon", "Chasseurs de Dragon",
+                Rarete.EPIQUE, 40,
+                "Chasseur sans allégeance, Alistair Veyr parcourt les terres de Citizen pour une seule raison : la "
+                        + "traque des dragons. Brutal, cupide et implacable, il ne chasse pas pour le royaume, mais pour la "
+                        + "gloire et les richesses qu'offrent leurs dépouilles.",
+                loreAlistair));
+        return l;
+    }
+
+    private static CarteDef carte(String id, String perso, String nom, String titre, String faction, Rarete r, int ordre,
+                                  String description, String lore) {
+        CarteDef c = new CarteDef();
+        c.id = id;
+        c.personnage = perso;
+        c.nom = nom;
+        c.titre = titre;
+        c.faction = faction;
+        c.rarete = r;
+        c.ordre = ordre;
+        c.description = description;
+        c.lore = lore;
+        c.image = id + ".png";
+        return c;
+    }
+}
