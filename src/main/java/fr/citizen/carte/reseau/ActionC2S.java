@@ -11,12 +11,12 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** Client → serveur : une action du joueur (type + données JSON). Tout est revérifié côté serveur. */
-public record ActionC2S(String type, String json) implements CustomPacketPayload {
+public record ActionC2S(String genre, String json) implements CustomPacketPayload {
 
     public static final Type<ActionC2S> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CitizenCarte.MODID, "action"));
 
     public static final StreamCodec<ByteBuf, ActionC2S> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.stringUtf8(64), ActionC2S::type,
+            ByteBufCodecs.stringUtf8(64), ActionC2S::genre,
             ByteBufCodecs.stringUtf8(262_144), ActionC2S::json,
             ActionC2S::new);
 
@@ -27,7 +27,7 @@ public record ActionC2S(String type, String json) implements CustomPacketPayload
 
     public static void traiter(ActionC2S p, IPayloadContext ctx) {
         ctx.enqueueWork(() -> {
-            if (ctx.player() instanceof ServerPlayer joueur) Serveur.action(joueur, p.type(), p.json());
+            if (ctx.player() instanceof ServerPlayer joueur) Serveur.action(joueur, p.genre(), p.json());
         });
     }
 }

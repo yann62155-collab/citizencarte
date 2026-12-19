@@ -9,12 +9,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** Serveur → client : données de cartes (type + JSON). */
-public record MessageS2C(String type, String json) implements CustomPacketPayload {
+public record MessageS2C(String genre, String json) implements CustomPacketPayload {
 
     public static final Type<MessageS2C> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CitizenCarte.MODID, "message"));
 
     public static final StreamCodec<ByteBuf, MessageS2C> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.stringUtf8(64), MessageS2C::type,
+            ByteBufCodecs.stringUtf8(64), MessageS2C::genre,
             ByteBufCodecs.stringUtf8(900_000), MessageS2C::json,
             MessageS2C::new);
 
@@ -24,6 +24,6 @@ public record MessageS2C(String type, String json) implements CustomPacketPayloa
     }
 
     public static void traiter(MessageS2C p, IPayloadContext ctx) {
-        ctx.enqueueWork(() -> fr.citizen.carte.client.ClientReseau.message(p.type(), p.json()));
+        ctx.enqueueWork(() -> fr.citizen.carte.client.ClientReseau.message(p.genre(), p.json()));
     }
 }
