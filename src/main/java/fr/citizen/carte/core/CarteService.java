@@ -126,13 +126,23 @@ public final class CarteService {
             else if (!ids.add(d.id)) log.accept("Carte en double ignorée : " + d.id);
             else valides.add(d);
         }
-        definitions = valides;
-        catalogue = new Catalogue(definitions);
-        stockage.sauverCartes(definitions);
-
         EtatGlobal g = stockage.chargerGlobal();
         global = g == null ? new EtatGlobal() : g;
         global.normaliser();
+
+        // nouvelles cartes de base apportées par une mise à jour du mod
+        for (CarteDef d : Defauts.cartes()) {
+            if (global.defautsConnus.add(d.id)) {
+                globalModifie = true;
+                if (ids.add(d.id)) {
+                    valides.add(d);
+                    log.accept("Nouvelle carte de base ajoutée : " + d.id);
+                }
+            }
+        }
+        definitions = valides;
+        catalogue = new Catalogue(definitions);
+        stockage.sauverCartes(definitions);
 
         joueurs.clear();
         for (JoueurData j : stockage.chargerJoueurs()) {

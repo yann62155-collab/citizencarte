@@ -17,8 +17,12 @@ Le mod s'installe **sur le serveur et chez tous les joueurs**.
 
 ## Cartes de base
 
-12 cartes : 4 personnages × 3 raretés — Gaillius Yamato (Roi de Citizen), Rhéos Yamato (Ancien Roi · Dragonnier),
+16 cartes : Gaillius Yamato (Roi de Citizen), Rhéos Yamato (Ancien Roi · Dragonnier),
+Harald Stormgard (Alpha des Dragonniers · Main du Roi), Gundam DeVauréal (Bâtisseur du Roi, Épique uniquement),
 Guts Freaks (Chef des Chasseurs de Dragon), Alistair Veyr (Solitaire des Chasseurs de Dragon).
+Les cartes de base ajoutées par une mise à jour du mod apparaissent automatiquement sur un serveur déjà installé
+(une carte supprimée par un administrateur n'est pas recréée). Les illustrations peuvent être en 3:4 ou en 2:3 :
+elles sont affichées sans déformation.
 Les Chasseurs de Dragon sont présentés comme des chasseurs dangereux, motivés par la gloire, les trophées et les richesses.
 
 ## Probabilités

@@ -3,7 +3,7 @@ package fr.citizen.carte.core;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Les 12 cartes de base (4 personnages × 3 raretés), créées dans cartes.json au premier démarrage. */
+/** Les cartes de base, créées dans cartes.json au premier démarrage. */
 public final class Defauts {
     private Defauts() { }
 
@@ -60,6 +60,45 @@ public final class Defauts {
                         + "royaume vécut une ère de puissance et d'alliance avec les dragons, façonnant l'héritage qui unit "
                         + "encore aujourd'hui la couronne et les cieux.",
                 loreRheos));
+
+        // ------------------------------------------------------------ Harald Stormgard — Alpha des Dragonniers · Main du Roi
+        String loreHarald = """
+                Harald Stormgard commande les Dragonniers et siège au conseil comme Main du Roi. Là où Rhéos Yamato \
+                avait scellé l'alliance avec les dragons, Harald la fait vivre chaque jour : il forme les cavaliers, \
+                choisit les montures et répond de chaque dragon de la Couronne.
+
+                Stratège patient, combattant redouté, il est lié au roi Gaillius par une loyauté que rien n'a jamais \
+                ébranlée. On le dit le premier levé et le dernier couché au château, et rares sont les décisions du \
+                Roi qui ne passent pas d'abord par sa table de guerre.""";
+        l.add(carte("harald_stormgard_classique", "harald_stormgard", "Harald Stormgard", "Alpha des Dragonniers · Main du Roi", "Dragonniers",
+                Rarete.CLASSIQUE, 25,
+                "Commandant des Dragonniers et Main du Roi, Harald Stormgard est un stratège loyal, reconnu pour sa "
+                        + "discipline, son expérience et sa maîtrise des dragons.",
+                loreHarald));
+        l.add(carte("harald_stormgard_rare", "harald_stormgard", "Harald Stormgard", "Alpha des Dragonniers · Main du Roi", "Dragonniers",
+                Rarete.RARE, 25,
+                "Commandant des Dragonniers et bras droit du Roi, Harald Stormgard est un stratège hors pair, lié à la "
+                        + "Couronne par une loyauté absolue et une maîtrise des dragons.",
+                loreHarald));
+        l.add(carte("harald_stormgard_epique", "harald_stormgard", "Harald Stormgard", "Alpha des Dragonniers · Main du Roi", "Dragonniers",
+                Rarete.EPIQUE, 25,
+                "Alpha des Dragonniers et Main du Roi, Harald Stormgard est le bras droit indéfectible de la Couronne. "
+                        + "Stratège, combattant et dompteur de dragons, il veille sur les intérêts du Roi et sur l'équilibre de Citizen.",
+                loreHarald));
+
+        // ------------------------------------------------------------ Gundam DeVauréal — Bâtisseur du Roi
+        l.add(carte("gundam_devaureal_epique", "gundam_devaureal", "Gundam DeVauréal", "Bâtisseur du Roi", "Couronne de Citizen",
+                Rarete.EPIQUE, 27,
+                "Maître d'œuvre du Royaume, Gundam DeVauréal est le Bâtisseur du Roi. Visionnaire et rigoureux, il façonne "
+                        + "les cités, les forteresses et les grands projets de Citizen, érigeant en pierre l'héritage de la Couronne.",
+                """
+                Chaque rempart de la capitale, chaque tour du château et chaque pont jeté au-dessus des rivières porte la \
+                marque de Gundam DeVauréal. Nommé Bâtisseur du Roi, il dirige les chantiers de la Couronne, plans \
+                déroulés sur les pierres encore tièdes du jour.
+
+                Exigeant jusqu'à l'obsession, il ne laisse sortir de terre que ce qui doit traverser les siècles. \
+                Pour lui, un royaume ne se mesure pas seulement à ses armées : il se lit dans la pierre qu'il laisse \
+                à ceux qui viendront après."""));
 
         // ------------------------------------------------------------ Guts Freaks — Chef des Chasseurs de Dragon
         String loreGuts = """

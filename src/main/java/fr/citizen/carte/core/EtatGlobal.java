@@ -18,6 +18,8 @@ public final class EtatGlobal {
     /** Identifiants de mouvements déjà appliqués à la bourse interne (idempotence). */
     public LinkedHashSet<String> txBourse = new LinkedHashSet<>();
     public Stats stats = new Stats();
+    /** Cartes de base déjà proposées une fois (une carte supprimée par l'admin n'est pas recréée). */
+    public LinkedHashSet<String> defautsConnus = new LinkedHashSet<>();
 
     public static final class Stats {
         public long boostersOuverts;
@@ -37,6 +39,7 @@ public final class EtatGlobal {
         if (operations == null) operations = new ArrayList<>();
         if (txBourse == null) txBourse = new LinkedHashSet<>();
         if (stats == null) stats = new Stats();
+        if (defautsConnus == null) defautsConnus = new LinkedHashSet<>();
         if (stats.parRarete == null) stats.parRarete = new HashMap<>();
         if (stats.parCarte == null) stats.parCarte = new HashMap<>();
     }

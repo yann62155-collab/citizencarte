@@ -35,7 +35,7 @@ public class TestsCoeur {
         CarteService s = service(dir, null);
 
         // --- catalogue par défaut
-        verifier(s.catalogue().taille() == 12, "12 cartes par défaut");
+        verifier(s.catalogue().taille() == 16, "16 cartes par défaut");
 
         // --- probabilités
         Reglages r = s.reglages();
@@ -215,6 +215,17 @@ public class TestsCoeur {
         t2.reprendreOperations();
         Thread.sleep(200);
         verifier(soldes.get(bob) == 1000L - prixR, "rejouer ne débite pas deux fois");
+
+        // --- nouvelle carte de base après mise à jour : ajoutée une fois, pas recréée si supprimée
+        Path dir3 = Files.createTempDirectory("cc3");
+        CarteService u = service(dir3, null);
+        u.adminSupprimerCarte("gundam_devaureal_epique", "t");
+        u.etat().defautsConnus.remove("harald_stormgard_rare");
+        u.adminSupprimerCarte("harald_stormgard_rare", "t");
+        u.sauver(); u.stockage().vider();
+        CarteService u2 = service(dir3, null);
+        verifier(u2.catalogue().get("gundam_devaureal_epique") == null, "carte supprimée non recréée");
+        verifier(u2.catalogue().get("harald_stormgard_rare") != null, "nouvelle carte de base ajoutée");
 
         // --- admin carte
         CarteDef nv = t2.catalogue().get("guts_freaks_rare").copie();

@@ -172,10 +172,18 @@ public final class Dessin {
             image(g, DOS, x, y, w, h, 384, 512);
             return;
         }
-        boolean mini = w <= t.miniLargeur() * 1.25F;
+        // illustration ajustée sans déformation (une image 2:3 garde ses proportions dans une case 3:4)
+        int dx = x, dy = y, dw = w, dh = h;
+        float ratio = t.largeur() / (float) t.hauteur(), case_ = w / (float) h;
+        if (Math.abs(ratio - case_) > 0.02F) {
+            g.fill(x, y, x + w, y + h, 0xFF0E0A12);
+            if (ratio < case_) { dw = Math.round(h * ratio); dx = x + (w - dw) / 2; }
+            else { dh = Math.round(w / ratio); dy = y + (h - dh) / 2; }
+        }
+        boolean mini = dw <= t.miniLargeur() * 1.25F;
         if (etat == Etat.DECOUVERTE) couleur(0.42F, 0.40F, 0.40F, 1F);
-        if (mini) g.blit(t.mini(), x, y, w, h, 0, 0, t.miniLargeur(), t.miniHauteur(), t.miniLargeur(), t.miniHauteur());
-        else g.blit(t.complet(), x, y, w, h, 0, 0, t.largeur(), t.hauteur(), t.largeur(), t.hauteur());
+        if (mini) g.blit(t.mini(), dx, dy, dw, dh, 0, 0, t.miniLargeur(), t.miniHauteur(), t.miniLargeur(), t.miniHauteur());
+        else g.blit(t.complet(), dx, dy, dw, dh, 0, 0, t.largeur(), t.hauteur(), t.largeur(), t.hauteur());
         couleurNormale();
     }
 
