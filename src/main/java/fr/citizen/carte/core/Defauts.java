@@ -61,6 +61,32 @@ public final class Defauts {
                         + "encore aujourd'hui la couronne et les cieux.",
                 loreRheos));
 
+        // ------------------------------------------------------------ Saphira — le Dragon Primordial
+        String loreSaphira = """
+                Bien avant les rois et les premières pierres du royaume, Saphira volait déjà au-dessus de ces \
+                terres. Les anciens la nomment le Dragon Primordial : l'un des tout premiers êtres draconiques, \
+                née quand le monde était encore jeune.
+
+                Les Dragonniers la vénèrent comme la gardienne des équilibres anciens, et l'alliance scellée par \
+                Rhéos Yamato porte, dit-on, sa bénédiction. On ne l'aperçoit que rarement, au repos dans les \
+                clairières oubliées, ses écailles blanches parcourues d'éclairs bleutés. Ceux qui l'ont vue \
+                n'en parlent qu'à voix basse.""";
+        l.add(carte("saphira_classique", "saphira", "Saphira", "Le Dragon Primordial", "Dragons",
+                Rarete.CLASSIQUE, 22,
+                "Saphira est le Dragon Primordial, une créature légendaire, gardienne des équilibres anciens. Sa présence "
+                        + "inspire le respect et rappelle la puissance des origines.",
+                loreSaphira));
+        l.add(carte("saphira_rare", "saphira", "Saphira", "Le Dragon Primordial", "Dragons",
+                Rarete.RARE, 22,
+                "Saphira est le Dragon Primordial, une créature légendaire, gardienne des équilibres anciens. Sa présence "
+                        + "inspire le respect et rappelle la puissance des origines.",
+                loreSaphira));
+        l.add(carte("saphira_epique", "saphira", "Saphira", "Le Dragon Primordial", "Dragons",
+                Rarete.EPIQUE, 22,
+                "Saphira est le Dragon Primordial, l'un des premiers êtres draconiques à avoir foulé le monde. Gardienne des "
+                        + "équilibres et source d'un pouvoir ancien, sa présence incarne la puissance, la sagesse et la mémoire des origines.",
+                loreSaphira));
+
         // ------------------------------------------------------------ Harald Stormgard — Alpha des Dragonniers · Main du Roi
         String loreHarald = """
                 Harald Stormgard commande les Dragonniers et siège au conseil comme Main du Roi. Là où Rhéos Yamato \
@@ -99,6 +125,20 @@ public final class Defauts {
                 Exigeant jusqu'à l'obsession, il ne laisse sortir de terre que ce qui doit traverser les siècles. \
                 Pour lui, un royaume ne se mesure pas seulement à ses armées : il se lit dans la pierre qu'il laisse \
                 à ceux qui viendront après."""));
+
+        // ------------------------------------------------------------ Lilith Blossom — Constructrice du Royaume
+        l.add(carte("lilith_blossom_epique", "lilith_blossom", "Lilith Blossom", "Constructrice du Royaume de Citizen", "Couronne de Citizen",
+                Rarete.EPIQUE, 28,
+                "Architecte et constructrice du Royaume, Lilith Blossom façonne Citizen pierre après pierre. Visionnaire, "
+                        + "méthodique et passionnée, elle donne vie aux projets de la Couronne et bâtit un avenir durable pour le peuple.",
+                """
+                Là où Gundam DeVauréal dessine les grandes fortifications, Lilith Blossom fait naître les lieux où \
+                vit le peuple : aqueducs, ponts, places et maisons de la capitale. Ses plans, couverts de notes \
+                minutieuses, passent de chantier en chantier au rythme des grues.
+
+                On la reconnaît de loin à sa chevelure rousse et à la fleur blanche qu'elle porte toujours. \
+                Méthodique jusque dans les moindres détails, elle ne se contente jamais d'un bâtiment solide : \
+                il doit aussi être beau, et servir ceux qui l'habiteront."""));
 
         // ------------------------------------------------------------ Guts Freaks — Chef des Chasseurs de Dragon
         String loreGuts = """

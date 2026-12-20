@@ -35,7 +35,7 @@ public class TestsCoeur {
         CarteService s = service(dir, null);
 
         // --- catalogue par défaut
-        verifier(s.catalogue().taille() == 16, "16 cartes par défaut");
+        verifier(s.catalogue().taille() == 20, "20 cartes par défaut");
 
         // --- probabilités
         Reglages r = s.reglages();

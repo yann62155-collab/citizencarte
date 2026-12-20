@@ -27,8 +27,9 @@ Avec **Citizen Métiers** (1.13.0 ou plus), seuls les membres d'une entreprise L
 
 ## Cartes de base
 
-16 cartes : Gaillius Yamato (Roi de Citizen), Rhéos Yamato (Ancien Roi · Dragonnier),
+20 cartes : Gaillius Yamato (Roi de Citizen), Rhéos Yamato (Ancien Roi · Dragonnier), Saphira (le Dragon Primordial),
 Harald Stormgard (Alpha des Dragonniers · Main du Roi), Gundam DeVauréal (Bâtisseur du Roi, Épique uniquement),
+Lilith Blossom (Constructrice du Royaume de Citizen, Épique uniquement),
 Guts Freaks (Chef des Chasseurs de Dragon), Alistair Veyr (Solitaire des Chasseurs de Dragon).
 Les cartes de base ajoutées par une mise à jour du mod apparaissent automatiquement sur un serveur déjà installé
 (une carte supprimée par un administrateur n'est pas recréée). Les illustrations peuvent être en 3:4 ou en 2:3 :
