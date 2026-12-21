@@ -48,6 +48,14 @@ public final class Reglages {
     public int maxPropositionsParJoueur = 5;
     public int maxCartesParEchange = 20;
 
+    // ------------------------------------------------------------------ catalogue en ligne
+    /** Ajoute automatiquement, sans redémarrage, les nouvelles cartes publiées en ligne. */
+    public boolean catalogueEnLigne = true;
+    /** Adresse du fichier cartes.json du catalogue en ligne (les illustrations sont dans le dossier illustrations/ à côté). */
+    public String catalogueEnLigneUrl = "https://raw.githubusercontent.com/yann62155-collab/citizencarte/main/catalogue/cartes.json";
+    /** Fréquence de vérification, en minutes. */
+    public int catalogueEnLigneMinutes = 5;
+
     // ------------------------------------------------------------------ divers
     /** Donne automatiquement le livre de collection à la première connexion. */
     public boolean donnerLivreConnexion = true;
@@ -114,6 +122,10 @@ public final class Reglages {
         maxPropositionsParJoueur = Math.max(1, Math.min(maxPropositionsParJoueur, 50));
         maxCartesParEchange = Math.max(1, Math.min(maxCartesParEchange, 200));
         if (administrateurs == null) administrateurs = new ArrayList<>();
+        catalogueEnLigneMinutes = Math.max(1, Math.min(catalogueEnLigneMinutes, 1440));
+        if (catalogueEnLigneUrl == null) catalogueEnLigneUrl = "";
+        catalogueEnLigneUrl = catalogueEnLigneUrl.trim();
+        if (catalogueEnLigne && !catalogueEnLigneUrl.startsWith("https://")) return "L'adresse du catalogue en ligne doit commencer par https://";
         return null;
     }
 }

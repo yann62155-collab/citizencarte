@@ -112,6 +112,20 @@ public final class Defauts {
                         + "Stratège, combattant et dompteur de dragons, il veille sur les intérêts du Roi et sur l'équilibre de Citizen.",
                 loreHarald));
 
+        // ------------------------------------------------------------ Gaillius Yamato & Harald Stormgard — Le Roi et la Main du Roi
+        l.add(carte("gaillius_harald_epique", "gaillius_harald", "Gaillius Yamato & Harald Stormgard", "Le Roi et la Main du Roi", "Couronne de Citizen",
+                Rarete.EPIQUE, 26,
+                "Unis au service de la Couronne, Gaillius Yamato et Harald Stormgard veillent sur le royaume de Citizen. "
+                        + "Le pouvoir royal et la loyauté de sa Main forment un rempart face aux menaces.",
+                """
+                On les voit rarement séparés. Le Roi décide, sa Main exécute ; mais derrière les portes du conseil, \
+                Gaillius Yamato et Harald Stormgard débattent comme deux frères d'armes, chacun avec sa lame et \
+                sa propre lumière : l'éclat bleu du Dragonnier, le feu rouge de la Couronne.
+
+                Ensemble, ils ont tenu le royaume dans ses heures les plus sombres. Tant que le Roi et sa Main \
+                marchent côte à côte, disent les habitants de la capitale, aucune menace ne franchira les \
+                remparts de Citizen."""));
+
         // ------------------------------------------------------------ Gundam DeVauréal — Bâtisseur du Roi
         l.add(carte("gundam_devaureal_epique", "gundam_devaureal", "Gundam DeVauréal", "Bâtisseur du Roi", "Couronne de Citizen",
                 Rarete.EPIQUE, 27,
@@ -139,6 +153,20 @@ public final class Defauts {
                 On la reconnaît de loin à sa chevelure rousse et à la fleur blanche qu'elle porte toujours. \
                 Méthodique jusque dans les moindres détails, elle ne se contente jamais d'un bâtiment solide : \
                 il doit aussi être beau, et servir ceux qui l'habiteront."""));
+
+        // ------------------------------------------------------------ Le Chevalier Rose
+        l.add(carte("chevalier_rose_epique", "chevalier_rose", "Le Chevalier Rose", "Un Chevalier pas comme les autres", "Couronne de Citizen",
+                Rarete.EPIQUE, 29,
+                "Vêtu d'un manteau rose, il défie les conventions et prouve que la vraie force ne réside pas dans la couleur, "
+                        + "mais dans le courage, la loyauté et le cœur.",
+                """
+                Personne ne connaît le visage qui se cache sous son heaume. Dans les rues de la capitale, on se \
+                moquait autrefois de son manteau rose et du cœur brodé sur son tabard ; on ne s'en moque plus \
+                depuis qu'on l'a vu tenir seul une porte du château face à toute une nuit d'assaut.
+
+                Le Chevalier Rose ne cherche ni titre ni richesse. Il se bat pour ceux qui ne peuvent pas se \
+                défendre, et laisse derrière lui des pétales roses là où il est passé. Pour les enfants de \
+                Citizen, c'est le plus grand des héros."""));
 
         // ------------------------------------------------------------ Guts Freaks — Chef des Chasseurs de Dragon
         String loreGuts = """

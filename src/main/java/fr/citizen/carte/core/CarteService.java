@@ -1112,6 +1112,39 @@ public final class CarteService {
 
     public List<CarteDef> definitions() { return new ArrayList<>(definitions); }
 
+    // =================================================================== catalogue en ligne
+
+    /** Cartes en ligne valides jamais ajoutées sur ce serveur. */
+    public List<CarteDef> nouvellesCartesDistantes(List<CarteDef> distantes) {
+        List<CarteDef> l = new ArrayList<>();
+        if (distantes == null) return l;
+        Set<String> vus = new HashSet<>();
+        for (CarteDef d : distantes) {
+            if (d == null) continue;
+            CarteDef c = d.copie();
+            if (c.valider() != null || !vus.add(c.id)) continue;
+            if (global.distantsConnus.contains(c.id)) continue;
+            l.add(c);
+        }
+        return l;
+    }
+
+    /** Ajoute une carte du catalogue en ligne (une seule fois ; une carte qui existe déjà n'est pas modifiée). */
+    public Resultat<CarteDef> ajouterCarteDistante(CarteDef d) {
+        if (d == null) return Resultat.echec("Carte vide.");
+        CarteDef c = d.copie();
+        String err = c.valider();
+        if (err != null) return Resultat.echec(err);
+        global.distantsConnus.add(c.id);
+        globalModifie = true;
+        if (catalogue.get(c.id) != null) {
+            sauver();
+            return Resultat.ok(catalogue.get(c.id));
+        }
+        log.accept("Nouvelle carte du catalogue en ligne : " + c.id);
+        return adminCarte(c, "catalogue en ligne");
+    }
+
     public int exemplairesEnCirculation(String carte) {
         int n = 0;
         for (JoueurData j : joueurs.values()) n += j.compter(carte);

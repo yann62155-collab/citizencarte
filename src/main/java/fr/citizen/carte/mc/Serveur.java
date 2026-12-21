@@ -134,6 +134,7 @@ public final class Serveur {
         if (++ticks % 20 == 0) {
             service.tick();
             for (ServerPlayer sp : server.getPlayerList().getPlayers()) livrerBoosters(sp);
+            CatalogueDistant.tick();
         }
         if (!aSynchroniser.isEmpty()) {
             List<UUID> l = new ArrayList<>(aSynchroniser);
@@ -524,6 +525,13 @@ public final class Serveur {
                     default -> { }
                 }
                 envoyerAdmin(sp);
+            }
+            case "admin_catalogue" -> {
+                UUID id = sp.getUUID();
+                CatalogueDistant.verifier(m -> {
+                    ServerPlayer p = server.getPlayerList().getPlayer(id);
+                    if (p != null) info(p, m);
+                });
             }
             case "admin_recharger" -> {
                 illustrations.rescanner();

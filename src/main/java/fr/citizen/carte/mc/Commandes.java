@@ -118,6 +118,7 @@ public final class Commandes {
                                 .then(Commands.argument("fichier", StringArgumentType.word())
                                         .then(Commands.argument("lien", StringArgumentType.greedyString()).executes(Commandes::illustration))))
                         .then(Commands.literal("recharger").executes(Commandes::recharger))
+                        .then(Commands.literal("catalogue").executes(Commandes::catalogue))
                         .then(Commands.literal("stats").executes(Commandes::stats))
                         .then(Commands.literal("voir")
                                 .then(Commands.argument("joueur", StringArgumentType.word()).suggests(JOUEURS).executes(Commandes::voir)))
@@ -283,6 +284,13 @@ public final class Commandes {
         String m = Serveur.service().adminRecharger();
         Serveur.choisirMonnaie();
         ok(c, "Configuration rechargée : " + m);
+        return 1;
+    }
+
+    private static int catalogue(CommandContext<CommandSourceStack> c) {
+        CommandSourceStack src = c.getSource();
+        ok(c, "Vérification du catalogue en ligne…");
+        CatalogueDistant.verifier(m -> src.sendSuccess(() -> Component.literal(m), false));
         return 1;
     }
 

@@ -27,14 +27,25 @@ Avec **Citizen Métiers** (1.13.0 ou plus), seuls les membres d'une entreprise L
 
 ## Cartes de base
 
-20 cartes : Gaillius Yamato (Roi de Citizen), Rhéos Yamato (Ancien Roi · Dragonnier), Saphira (le Dragon Primordial),
-Harald Stormgard (Alpha des Dragonniers · Main du Roi), Gundam DeVauréal (Bâtisseur du Roi, Épique uniquement),
-Lilith Blossom (Constructrice du Royaume de Citizen, Épique uniquement),
+22 cartes : Gaillius Yamato (Roi de Citizen), Rhéos Yamato (Ancien Roi · Dragonnier), Saphira (le Dragon Primordial),
+Harald Stormgard (Alpha des Dragonniers · Main du Roi), Gaillius Yamato & Harald Stormgard (Le Roi et la Main du Roi, Épique),
+Gundam DeVauréal (Bâtisseur du Roi, Épique), Lilith Blossom (Constructrice du Royaume de Citizen, Épique),
+Le Chevalier Rose (Un Chevalier pas comme les autres, Épique),
 Guts Freaks (Chef des Chasseurs de Dragon), Alistair Veyr (Solitaire des Chasseurs de Dragon).
 Les cartes de base ajoutées par une mise à jour du mod apparaissent automatiquement sur un serveur déjà installé
 (une carte supprimée par un administrateur n'est pas recréée). Les illustrations peuvent être en 3:4 ou en 2:3 :
 elles sont affichées sans déformation.
 Les Chasseurs de Dragon sont présentés comme des chasseurs dangereux, motivés par la gloire, les trophées et les richesses.
+
+## Catalogue en ligne (nouvelles cartes sans redémarrage)
+
+Le serveur consulte toutes les 5 minutes le fichier `catalogue/cartes.json` de ce dépôt. Chaque nouvelle carte qui y est
+publiée (avec son illustration dans `catalogue/illustrations/`) est ajoutée **à chaud** : illustration téléchargée,
+carte ajoutée au livre et aux boosters, joueurs prévenus dans le chat. Aucun redémarrage, aucune mise à jour du mod.
+
+- `/cartes admin catalogue` : vérifier tout de suite.
+- Réglages (`reglages.json` ou interface admin) : `catalogueEnLigne`, `catalogueEnLigneUrl`, `catalogueEnLigneMinutes`.
+- Une carte du catalogue n'est ajoutée qu'une fois : si un administrateur la supprime ensuite, elle ne revient pas.
 
 ## Probabilités
 

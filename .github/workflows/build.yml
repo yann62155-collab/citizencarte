@@ -3,6 +3,8 @@ name: Build
 on:
   push:
     branches: [main, master]
+    paths-ignore:
+      - 'catalogue/**'
   workflow_dispatch:
 
 permissions:

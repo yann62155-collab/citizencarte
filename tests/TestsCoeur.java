@@ -35,7 +35,7 @@ public class TestsCoeur {
         CarteService s = service(dir, null);
 
         // --- catalogue par défaut
-        verifier(s.catalogue().taille() == 20, "20 cartes par défaut");
+        verifier(s.catalogue().taille() == 22, "22 cartes par défaut");
 
         // --- probabilités
         Reglages r = s.reglages();
@@ -226,6 +226,16 @@ public class TestsCoeur {
         CarteService u2 = service(dir3, null);
         verifier(u2.catalogue().get("gundam_devaureal_epique") == null, "carte supprimée non recréée");
         verifier(u2.catalogue().get("harald_stormgard_rare") != null, "nouvelle carte de base ajoutée");
+
+        // --- catalogue en ligne : ajout à chaud, une seule fois
+        CarteDef dist = u2.catalogue().get("saphira_rare").copie();
+        dist.id = "carte_en_ligne_rare"; dist.personnage = "en_ligne"; dist.nom = "Carte en ligne";
+        java.util.List<CarteDef> nv2 = u2.nouvellesCartesDistantes(java.util.List.of(dist, u2.catalogue().get("saphira_rare")));
+        verifier(nv2.size() == 2, "cartes en ligne non encore connues");
+        verifier(u2.ajouterCarteDistante(nv2.get(0)).reussi() && u2.catalogue().get("carte_en_ligne_rare") != null, "carte en ligne ajoutée à chaud");
+        u2.ajouterCarteDistante(nv2.get(1));
+        u2.adminSupprimerCarte("carte_en_ligne_rare", "t");
+        verifier(u2.nouvellesCartesDistantes(java.util.List.of(dist)).isEmpty(), "carte en ligne supprimée non recréée");
 
         // --- admin carte
         CarteDef nv = t2.catalogue().get("guts_freaks_rare").copie();

@@ -20,6 +20,8 @@ public final class EtatGlobal {
     public Stats stats = new Stats();
     /** Cartes de base déjà proposées une fois (une carte supprimée par l'admin n'est pas recréée). */
     public LinkedHashSet<String> defautsConnus = new LinkedHashSet<>();
+    /** Cartes du catalogue en ligne déjà ajoutées une fois (une carte supprimée par l'admin n'est pas recréée). */
+    public LinkedHashSet<String> distantsConnus = new LinkedHashSet<>();
 
     public static final class Stats {
         public long boostersOuverts;
@@ -40,6 +42,7 @@ public final class EtatGlobal {
         if (txBourse == null) txBourse = new LinkedHashSet<>();
         if (stats == null) stats = new Stats();
         if (defautsConnus == null) defautsConnus = new LinkedHashSet<>();
+        if (distantsConnus == null) distantsConnus = new LinkedHashSet<>();
         if (stats.parRarete == null) stats.parRarete = new HashMap<>();
         if (stats.parCarte == null) stats.parCarte = new HashMap<>();
     }

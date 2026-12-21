@@ -1,0 +1,34 @@
+[
+  {
+    "id": "gaillius_harald_epique",
+    "personnage": "gaillius_harald",
+    "nom": "Gaillius Yamato & Harald Stormgard",
+    "titre": "Le Roi et la Main du Roi",
+    "faction": "Couronne de Citizen",
+    "rarete": "EPIQUE",
+    "description": "Unis au service de la Couronne, Gaillius Yamato et Harald Stormgard veillent sur le royaume de Citizen. Le pouvoir royal et la loyaut? de sa Main forment un rempart face aux menaces.",
+    "lore": "On les voit rarement s?par?s. Le Roi d?cide, sa Main ex?cute ; mais derri?re les portes du conseil, Gaillius Yamato et Harald Stormgard d?battent comme deux fr?res d'armes, chacun avec sa lame et sa propre lumi?re : l'?clat bleu du Dragonnier, le feu rouge de la Couronne.\n\nEnsemble, ils ont tenu le royaume dans ses heures les plus sombres. Tant que le Roi et sa Main marchent c?te ? c?te, disent les habitants de la capitale, aucune menace ne franchira les remparts de Citizen.",
+    "image": "gaillius_harald_epique.png",
+    "poids": 1,
+    "prixRachat": -1,
+    "prixRevente": -1,
+    "active": true,
+    "ordre": 26
+  },
+  {
+    "id": "chevalier_rose_epique",
+    "personnage": "chevalier_rose",
+    "nom": "Le Chevalier Rose",
+    "titre": "Un Chevalier pas comme les autres",
+    "faction": "Couronne de Citizen",
+    "rarete": "EPIQUE",
+    "description": "V?tu d'un manteau rose, il d?fie les conventions et prouve que la vraie force ne r?side pas dans la couleur, mais dans le courage, la loyaut? et le c?ur.",
+    "lore": "Personne ne conna?t le visage qui se cache sous son heaume. Dans les rues de la capitale, on se moquait autrefois de son manteau rose et du c?ur brod? sur son tabard ; on ne s'en moque plus depuis qu'on l'a vu tenir seul une porte du ch?teau face ? toute une nuit d'assaut.\n\nLe Chevalier Rose ne cherche ni titre ni richesse. Il se bat pour ceux qui ne peuvent pas se d?fendre, et laisse derri?re lui des p?tales roses l? o? il est pass?. Pour les enfants de Citizen, c'est le plus grand des h?ros.",
+    "image": "chevalier_rose_epique.png",
+    "poids": 1,
+    "prixRachat": -1,
+    "prixRevente": -1,
+    "active": true,
+    "ordre": 29
+  }
+]

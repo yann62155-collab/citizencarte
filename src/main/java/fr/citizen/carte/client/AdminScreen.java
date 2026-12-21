@@ -424,6 +424,9 @@ public class AdminScreen extends EcranBase {
                 () -> reglages.librairieAccesLibre = !reglages.librairieAccesLibre);
         bascule(g, 220, ty + 18, "Livre offert à la connexion", reglages.donnerLivreConnexion, mx, my,
                 () -> reglages.donnerLivreConnexion = !reglages.donnerLivreConnexion);
+        bascule(g, 220, ty + 36, "Catalogue en ligne (cartes ajoutées à chaud)", reglages.catalogueEnLigne, mx, my,
+                () -> reglages.catalogueEnLigne = !reglages.catalogueEnLigne);
+        bouton(g, 270, 232, 160, 18, "Vérifier le catalogue", true, mx, my, () -> Reseau.action("admin_catalogue", "{}"));
         bouton(g, 14, 232, 120, 18, "Enregistrer", err == null, mx, my, () -> {
             Reglages nr = lireReglages();
             JsonObject o = new JsonObject();
