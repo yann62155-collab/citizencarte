@@ -30,5 +30,21 @@
     "prixRevente": -1,
     "active": true,
     "ordre": 29
+  },
+  {
+    "id": "foxy_tori_epique",
+    "personnage": "foxy_tori",
+    "nom": "Foxy Tori",
+    "titre": "Le Renard Alcoolique mais Joyeux",
+    "faction": "Habitants de Citizen",
+    "rarete": "EPIQUE",
+    "description": "Toujours un verre à la main et le sourire aux lèvres, Foxy Tori est la preuve que l'alcool et la bonne humeur font parfois les meilleurs compagnons d'aventure.",
+    "lore": "Il n'y a pas une taverne de Citizen où Foxy Tori n'ait pas sa place attitrée, juché sur un tonneau, une chope débordante de mousse à la main. Personne ne sait vraiment d'où vient ce renard en costume, ni comment il paie toutes ses tournées.\n\nOn le croirait inoffensif, et il l'est presque toujours. Mais ceux qui ont partagé une route avec lui le savent : quand l'aventure tourne mal, c'est souvent Foxy Tori qui retrouve le chemin du retour… en chantant, et en titubant un peu.",
+    "image": "foxy_tori_epique.png",
+    "poids": 1,
+    "prixRachat": -1,
+    "prixRevente": -1,
+    "active": true,
+    "ordre": 31
   }
 ]
