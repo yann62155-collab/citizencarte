@@ -46,5 +46,21 @@
     "prixRevente": -1,
     "active": true,
     "ordre": 31
+  },
+  {
+    "id": "harald_aelynn_epique",
+    "personnage": "harald_aelynn",
+    "nom": "Harald Stormgard & Aëlynn Vaëlys",
+    "titre": "Leur Union",
+    "faction": "Couronne de Citizen",
+    "rarete": "EPIQUE",
+    "description": "Aujourd'hui, Harald Stormgard, Main du Roi et Héritier du Trône de Citizen, unit son destin à Aëlynn Vaëlys. Une alliance scellée par l'amour, la confiance et la volonté de bâtir ensemble l'avenir du royaume.",
+    "lore": "Les cloches de la capitale ont sonné du matin jusqu'au soir le jour où Harald Stormgard a pris la main d'Aëlynn Vaëlys sous les bannières de la Couronne. Des pétales de roses et de lys couvraient les dalles du château, et même les Dragonniers avaient quitté le ciel pour assister à la cérémonie.\n\nPour le peuple, cette union est bien plus qu'un mariage : la Main du Roi, appelée à monter un jour sur le trône, ne marchera plus seule. Aux côtés d'Aëlynn, c'est l'avenir de Citizen qu'il promet de bâtir.",
+    "image": "harald_aelynn_epique.png",
+    "poids": 1,
+    "prixRachat": -1,
+    "prixRevente": -1,
+    "active": true,
+    "ordre": 26
   }
 ]
