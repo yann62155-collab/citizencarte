@@ -96,7 +96,7 @@ public final class CatalogueDistant {
         if (i >= l.size() || !Serveur.actif()) {
             EN_COURS.set(false);
             if (ajoutees > 0) annoncer(ajoutees);
-            if (rapport != null) rapport.accept(ajoutees + " nouvelle(s) carte(s) ajoutée(s) depuis le catalogue en ligne.");
+            if (rapport != null) rapport.accept(ajoutees + " nouvelle(s) carte(s) ajoutée(s), " + (l.size() - ajoutees) + " carte(s) mise(s) à jour depuis le catalogue en ligne.");
             return;
         }
         CarteDef d = l.get(i);
@@ -111,8 +111,10 @@ public final class CatalogueDistant {
                 CitizenCarte.LOGGER.warn("Citizen Carte : illustration de {} non téléchargée ({}), nouvel essai plus tard", d.id, t.getMessage());
                 if (rapport != null) rapport.accept("Illustration de " + d.id + " non téléchargée : " + t.getMessage());
             } else {
+                boolean existait = Serveur.service().catalogue().get(d.id) != null;
                 Resultat<CarteDef> r = Serveur.service().ajouterCarteDistante(d);
-                if (r.reussi()) n++;
+                if (r.reussi() && !existait) n++;
+                else if (r.reussi()) CitizenCarte.LOGGER.info("Citizen Carte : carte {} mise à jour depuis le catalogue en ligne", d.id);
                 else CitizenCarte.LOGGER.warn("Citizen Carte : carte en ligne {} refusée : {}", d.id, r.erreur());
             }
             ajouter(l, i + 1, base, rapport, n);

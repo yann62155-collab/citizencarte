@@ -23,6 +23,8 @@ public class TestsCoeur {
         return s;
     }
 
+    static CarteDef withPoids(CarteDef c, int p) { c.poids = p; return c; }
+
     static <T> Resultat<T> sync(java.util.function.Consumer<java.util.function.Consumer<Resultat<T>>> f) {
         AtomicReference<Resultat<T>> r = new AtomicReference<>();
         f.accept(r::set);
@@ -236,6 +238,17 @@ public class TestsCoeur {
         u2.ajouterCarteDistante(nv2.get(1));
         u2.adminSupprimerCarte("carte_en_ligne_rare", "t");
         verifier(u2.nouvellesCartesDistantes(java.util.List.of(dist)).isEmpty(), "carte en ligne supprimée non recréée");
+
+        // --- catalogue en ligne : mise à jour d'une carte existante (version plus élevée)
+        CarteDef maj = u2.catalogue().get("rheos_yamato_rare").copie();
+        u2.adminCarte(withPoids(maj, 7), "t");
+        CarteDef maj2 = u2.catalogue().get("rheos_yamato_rare").copie();
+        maj2.titre = "Nouveau titre"; maj2.version = 5; maj2.poids = 1;
+        verifier(u2.nouvellesCartesDistantes(java.util.List.of(maj2)).size() == 1, "mise à jour détectée");
+        u2.ajouterCarteDistante(maj2);
+        verifier("Nouveau titre".equals(u2.catalogue().get("rheos_yamato_rare").titre), "carte mise à jour");
+        verifier(u2.catalogue().get("rheos_yamato_rare").poids == 7, "réglages admin conservés");
+        verifier(u2.nouvellesCartesDistantes(java.util.List.of(maj2)).isEmpty(), "pas de mise à jour en double");
 
         // --- admin carte
         CarteDef nv = t2.catalogue().get("guts_freaks_rare").copie();

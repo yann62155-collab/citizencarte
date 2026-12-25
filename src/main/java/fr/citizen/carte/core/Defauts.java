@@ -61,31 +61,25 @@ public final class Defauts {
                         + "encore aujourd'hui la couronne et les cieux.",
                 loreRheos));
 
-        // ------------------------------------------------------------ Saphira — le Dragon Primordial
+        // ------------------------------------------------------------ Saphira — Dragonne de Gaillius Yamato, Roi de Citizen
         String loreSaphira = """
-                Bien avant les rois et les premières pierres du royaume, Saphira volait déjà au-dessus de ces \
-                terres. Les anciens la nomment le Dragon Primordial : l'un des tout premiers êtres draconiques, \
-                née quand le monde était encore jeune.
+                Saphira est la dragonne du roi Gaillius Yamato. Ses écailles noires et blanches, constellées \
+                d'éclats bleus, sont connues dans tout le royaume : quand elle survole la capitale, les habitants \
+                savent que le Roi n'est jamais loin.
 
-                Les Dragonniers la vénèrent comme la gardienne des équilibres anciens, et l'alliance scellée par \
-                Rhéos Yamato porte, dit-on, sa bénédiction. On ne l'aperçoit que rarement, au repos dans les \
-                clairières oubliées, ses écailles blanches parcourues d'éclairs bleutés. Ceux qui l'ont vue \
-                n'en parlent qu'à voix basse.""";
-        l.add(carte("saphira_classique", "saphira", "Saphira", "Le Dragon Primordial", "Dragons",
-                Rarete.CLASSIQUE, 22,
-                "Saphira est le Dragon Primordial, une créature légendaire, gardienne des équilibres anciens. Sa présence "
-                        + "inspire le respect et rappelle la puissance des origines.",
-                loreSaphira));
-        l.add(carte("saphira_rare", "saphira", "Saphira", "Le Dragon Primordial", "Dragons",
-                Rarete.RARE, 22,
-                "Saphira est le Dragon Primordial, une créature légendaire, gardienne des équilibres anciens. Sa présence "
-                        + "inspire le respect et rappelle la puissance des origines.",
-                loreSaphira));
-        l.add(carte("saphira_epique", "saphira", "Saphira", "Le Dragon Primordial", "Dragons",
-                Rarete.EPIQUE, 22,
-                "Saphira est le Dragon Primordial, l'un des premiers êtres draconiques à avoir foulé le monde. Gardienne des "
-                        + "équilibres et source d'un pouvoir ancien, sa présence incarne la puissance, la sagesse et la mémoire des origines.",
-                loreSaphira));
+                Liée à Gaillius depuis sa jeunesse, elle a grandi dans l'héritage de l'alliance que Rhéos Yamato \
+                avait scellée avec les dragons. Plus qu'une monture, elle est sa compagne de toujours, sa gardienne \
+                et le symbole vivant de la puissance de la Couronne. Ceux qui menacent le royaume apprennent \
+                vite qu'il faut compter avec elle.""";
+        String descSaphira = "Saphira, dragonne de Gaillius Yamato, Roi de Citizen, est bien plus qu'une simple compagne. "
+                + "Symbole de puissance, de loyauté et de protection, elle veille à ses côtés sur le royaume et son peuple.";
+        for (Rarete r : Rarete.values()) {
+            CarteDef c = carte("saphira_" + r.id(), "saphira", "Saphira", "Dragonne de Gaillius Yamato, Roi de Citizen",
+                    "Couronne de Citizen", r, 12, descSaphira, loreSaphira);
+            c.image = "saphira_" + r.id() + "_v2.png";
+            c.version = 1;
+            l.add(c);
+        }
 
         // ------------------------------------------------------------ Harald Stormgard — Alpha des Dragonniers · Main du Roi
         String loreHarald = """

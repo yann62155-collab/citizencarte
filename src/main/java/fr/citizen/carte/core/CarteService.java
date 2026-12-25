@@ -1123,8 +1123,11 @@ public final class CarteService {
             if (d == null) continue;
             CarteDef c = d.copie();
             if (c.valider() != null || !vus.add(c.id)) continue;
-            if (global.distantsConnus.contains(c.id)) continue;
-            l.add(c);
+            boolean connue = global.distantsConnus.contains(c.id);
+            int appliquee = global.distantsVersions.getOrDefault(c.id, 0);
+            if (!connue) l.add(c);
+            else if (c.version > appliquee && catalogue.get(c.id) != null) l.add(c); // mise à jour (pas si l'admin l'a supprimée)
+            else if (c.version > appliquee) { global.distantsVersions.put(c.id, c.version); globalModifie = true; }
         }
         return l;
     }
@@ -1135,11 +1138,25 @@ public final class CarteService {
         CarteDef c = d.copie();
         String err = c.valider();
         if (err != null) return Resultat.echec(err);
+        boolean connue = global.distantsConnus.contains(c.id);
+        int appliquee = global.distantsVersions.getOrDefault(c.id, 0);
         global.distantsConnus.add(c.id);
+        global.distantsVersions.put(c.id, Math.max(appliquee, c.version));
         globalModifie = true;
-        if (catalogue.get(c.id) != null) {
-            sauver();
-            return Resultat.ok(catalogue.get(c.id));
+        CarteDef locale = catalogue.get(c.id);
+        if (locale != null) {
+            if (connue && c.version <= appliquee || !connue && c.version <= 0) {
+                sauver();
+                return Resultat.ok(locale);
+            }
+            // mise à jour : textes, illustration et rareté du catalogue ; réglages de l'admin conservés
+            CarteDef m = c.copie();
+            m.active = locale.active;
+            m.poids = locale.poids;
+            m.prixRachat = locale.prixRachat;
+            m.prixRevente = locale.prixRevente;
+            log.accept("Carte mise à jour depuis le catalogue en ligne : " + c.id + " (version " + c.version + ")");
+            return adminCarte(m, "catalogue en ligne");
         }
         log.accept("Nouvelle carte du catalogue en ligne : " + c.id);
         return adminCarte(c, "catalogue en ligne");

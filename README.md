@@ -27,7 +27,7 @@ Avec **Citizen Métiers** (1.13.0 ou plus), seuls les membres d'une entreprise L
 
 ## Cartes de base
 
-22 cartes : Gaillius Yamato (Roi de Citizen), Rhéos Yamato (Ancien Roi · Dragonnier), Saphira (le Dragon Primordial),
+22 cartes : Gaillius Yamato (Roi de Citizen), Rhéos Yamato (Ancien Roi · Dragonnier), Saphira (Dragonne de Gaillius Yamato, Roi de Citizen),
 Harald Stormgard (Alpha des Dragonniers · Main du Roi), Gaillius Yamato & Harald Stormgard (Le Roi et la Main du Roi, Épique),
 Gundam DeVauréal (Bâtisseur du Roi, Épique), Lilith Blossom (Constructrice du Royaume de Citizen, Épique),
 Le Chevalier Rose (Un Chevalier pas comme les autres, Épique),
@@ -46,6 +46,8 @@ carte ajoutée au livre et aux boosters, joueurs prévenus dans le chat. Aucun r
 - `/cartes admin catalogue` : vérifier tout de suite.
 - Réglages (`reglages.json` ou interface admin) : `catalogueEnLigne`, `catalogueEnLigneUrl`, `catalogueEnLigneMinutes`.
 - Une carte du catalogue n'est ajoutée qu'une fois : si un administrateur la supprime ensuite, elle ne revient pas.
+- Pour **remplacer** une carte existante (textes, illustration), on la publie avec un champ `version` plus élevé et une illustration
+  sous un nouveau nom de fichier : elle est mise à jour à chaud, en gardant les réglages de l'admin (active, poids, prix).
 
 ## Probabilités
 

@@ -27,12 +27,14 @@ public final class CarteDef {
     public boolean active = true;
     /** Ordre d'affichage du personnage dans le livre. */
     public int ordre = 100;
+    /** Version publiée dans le catalogue en ligne : une version plus élevée remplace la carte sur les serveurs. */
+    public int version = 0;
 
     public CarteDef copie() {
         CarteDef c = new CarteDef();
         c.id = id; c.personnage = personnage; c.nom = nom; c.titre = titre; c.faction = faction;
         c.rarete = rarete; c.description = description; c.lore = lore; c.image = image; c.poids = poids;
-        c.prixRachat = prixRachat; c.prixRevente = prixRevente; c.active = active; c.ordre = ordre;
+        c.prixRachat = prixRachat; c.prixRevente = prixRevente; c.active = active; c.ordre = ordre; c.version = version;
         return c;
     }
 
